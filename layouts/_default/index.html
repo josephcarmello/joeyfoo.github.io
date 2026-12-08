@@ -3,4 +3,22 @@
   <h1>{{ .Title }}</h1>
   {{ .Content }}
 </section>
+{{ $posts := first 2 (where site.RegularPages "Section" "posts") }}
+{{ with $posts }}
+<section class="latest-posts">
+  <h2>Latest posts</h2>
+  {{ range $i, $p := . }}
+    {{ if $i }}<hr>{{ end }}
+    <article class="post-preview">
+      <header>
+        <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+        <time class="meta" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 02, 2006" }}</time>
+      </header>
+      <p>{{ $p.Summary | plainify | truncate 280 }}</p>
+      <p class="more"><a href="{{ $p.RelPermalink }}">Read more &rarr;</a></p>
+    </article>
+  {{ end }}
+  <p class="more"><a href="{{ "posts/" | relURL }}">All posts &rarr;</a></p>
+</section>
+{{ end }}
 {{ end }}

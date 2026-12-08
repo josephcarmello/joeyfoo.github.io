@@ -2294,3 +2294,90 @@ section > header {
   list-style: disc;
   padding: 0.15rem 0;
 }
+/**
+ * Layout with sidebar
+ */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
+}
+.layout > main {
+  min-width: 0;
+  padding: 0;
+}
+@media (min-width: 576px) {
+  .layout {
+    max-width: 510px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+@media (min-width: 768px) {
+  .layout {
+    max-width: 700px;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .layout {
+    max-width: 950px;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+}
+
+.sidebar {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  border-top: medium double var(--pico-primary);
+  padding-top: 1rem;
+}
+@media (min-width: 768px) {
+  .sidebar {
+    border-top: 0;
+    border-left: medium double var(--pico-primary);
+    padding-top: 0;
+    padding-left: 1.5rem;
+    align-self: start;
+  }
+}
+.sidebar h2 {
+  margin-top: 0;
+  text-transform: uppercase;
+}
+.sidebar hr {
+  margin: 1.5rem 0;
+}
+.tidbit {
+  margin-bottom: 1.25rem;
+}
+.tidbit p {
+  margin-bottom: 0.25rem;
+}
+.tidbit time {
+  display: block;
+}
+.sidebar .more {
+  font-family: var(--pico-font-family-header);
+}
+
+/**
+ * Latest posts on the home page
+ */
+.latest-posts h3 {
+  margin-bottom: 0.25rem;
+}
+.latest-posts h3 a {
+  text-decoration: none;
+}
+.latest-posts article header {
+  margin-bottom: 0.5rem;
+}
+.latest-posts .more {
+  font-family: var(--pico-font-family-header);
+}

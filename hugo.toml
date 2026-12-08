@@ -5,6 +5,7 @@ title = 'joey.foo'
 [params]
   description = "An opinionated chronicler."
   author = "Joey"
+  sidebarTidbits = 5
 
 [[menus.main]]
   name = "Home"
@@ -20,6 +21,11 @@ title = 'joey.foo'
   name = "Posts"
   url = "/posts/"
   weight = 3
+
+[[menus.main]]
+  name = "Tidbits"
+  url = "/tidbits/"
+  weight = 4
 
 [markup]
   [markup.goldmark.renderer]

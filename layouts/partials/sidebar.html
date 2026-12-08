@@ -1,0 +1,16 @@
+{{ with site.GetPage "/tidbits" }}
+  {{ $limit := or site.Params.sidebarTidbits 5 }}
+  <aside class="sidebar" aria-label="Tidbits">
+    <h2>{{ .Title }}</h2>
+    {{ range $i, $t := first $limit .Pages.ByDate.Reverse }}
+      {{ if $i }}<hr>{{ end }}
+      <article class="tidbit">
+        {{ .Content }}
+        <time class="meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+      </article>
+    {{ else }}
+      <p class="meta">Nothing here yet.</p>
+    {{ end }}
+    <p class="more"><a href="{{ .RelPermalink }}">All tidbits &rarr;</a></p>
+  </aside>
+{{ end }}
